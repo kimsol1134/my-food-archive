@@ -46,9 +46,12 @@ jobs:
           ruby-version: '3.3'
 
       - name: Install locked CocoaPods version
+        # Pin json 2.21.1 alongside CocoaPods 1.16.2 so local Flutter plugin
+        # podspecs serialize empty {} / [] identically to ios/Podfile.lock.
         run: |
-          gem install cocoapods -v 1.16.2 --no-document
+          gem install json -v 2.21.1 cocoapods -v 1.16.2 --no-document
           test "$(pod --version)" = "1.16.2"
+          ruby -e 'gem "cocoapods-core", "1.16.2"; require "cocoapods-core"; raise "json=#{JSON::VERSION}" unless JSON::VERSION == "2.21.1"'
 
       - name: Read pinned Flutter version
         id: sdk
