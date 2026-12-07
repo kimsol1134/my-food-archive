@@ -33,7 +33,7 @@
 ### B. 서비스 계층 (Service Layer)
 * **`PhotoService`:** Android 갤러리에 접근하여 선택된 사진을 앱 전용 디렉토리(`getApplicationDocumentsDirectory()` → `/data/data/<package>/app_flutter/images/`)로 복사합니다. `image_picker`의 **Android Photo Picker**(`PickVisualMedia`)를 사용하므로 별도의 저장소 권한 없이도 사용자가 고른 사진에 접근합니다. 지원 기기에서는 시스템 Photo Picker를, 호환 기기에서는 라이브러리의 선택 흐름을 사용합니다.
 * **`LocationService`:** 사진의 EXIF 데이터에서 추출한 좌표를 `geocoding` 패키지의 `placemarkFromCoordinates()`로 변환합니다. Android에서는 내부적으로 `android.location.Geocoder`가 호출되며 **별도 위치 권한이 필요 없습니다**(좌표 → 지명 변환이지 기기 GPS 조회가 아님). (실패 시 빈 문자열 반환)
-* **`VisionAIService`:** Firebase AI Logic의 `firebase_ai` SDK로 Gemini Vision 모델을 호출합니다. API 키는 Firebase가 보관하므로 앱 코드/번들에 키가 들어가지 않습니다.
+* **`VisionAIService`:** Firebase AI Logic의 `firebase_ai` SDK로 Gemini Vision 모델을 호출합니다. Firebase AI Logic의 Google 관리 인증을 사용하므로 앱 코드나 번들에 Gemini API 키를 직접 넣지 않습니다.
     * **[중요 프롬프트 지시]:** "제공된 음식 사진을 분석하여 메뉴명과 카테고리(한식, 중식, 일식, 양식, 카페/디저트 등)를 파악해라. 응답은 반드시 `{"menu": "메뉴이름", "category": "카테고리명"}` 형태의 순수 JSON 포맷으로만 반환하라."
 * **`LocalDBService`:** 로컬 DB(Hive)를 초기화하고, `ArchiveItem`의 CRUD(생성, 읽기, 수정, 삭제)를 담당합니다. 검색어를 공백 기준으로 나누고 각 단어가 `searchKeyword`에 모두 포함되는지 확인합니다.
 

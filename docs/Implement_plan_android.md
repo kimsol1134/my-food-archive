@@ -30,7 +30,7 @@
 ## 프로젝트 개요
 
 백엔드 없이 기기 로컬에 모든 데이터를 저장하는 개인용 맛집 아카이브 Android 앱.
-사진 업로드 시 EXIF에서 날짜/위치를 자동 추출하고, Firebase AI Logic을 통해 Gemini Vision API로 메뉴/카테고리를 자동 태깅하며, 사용자는 식당명만 입력하면 된다. API 키는 Firebase가 자체 보관하여 앱에 노출되지 않는다. UI는 `Design_guide.md`에 정의된 밝고 단정한 공통 디자인을 사용한다.
+사진 업로드 시 EXIF에서 날짜/위치를 자동 추출하고, Firebase AI Logic을 통해 Gemini Vision API로 메뉴/카테고리를 자동 태깅하며, 사용자는 식당명만 입력하면 된다. Firebase AI Logic의 Google 관리 인증을 사용하므로 Gemini API 키를 앱 코드에 직접 넣지 않는다. UI는 `Design_guide.md`에 정의된 밝고 단정한 공통 디자인을 사용한다.
 
 ## PRD 핵심 기능 5가지 (구현 범위)
 
@@ -462,7 +462,7 @@ android/
 
 ## Task 11: Gemini Vision AI 서비스 연동 (Firebase AI Logic)
 
-**목표:** Firebase AI Logic을 통해 Gemini Vision 모델을 호출하여 음식 사진에서 메뉴명과 카테고리를 자동 추출한다. API 키는 Firebase가 보관하므로 앱 코드/번들에 노출되지 않는다.
+**목표:** Firebase AI Logic을 통해 Gemini Vision 모델을 호출하여 음식 사진에서 메뉴명과 카테고리를 자동 추출한다. Firebase AI Logic의 Google 관리 인증을 사용하므로 앱 코드나 번들에 Gemini API 키를 직접 넣지 않는다.
 
 ### 📦 자동 vs 수동 (AVD 검증 2026-05-21 실측)
 
