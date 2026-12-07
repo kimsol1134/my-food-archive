@@ -10,7 +10,7 @@ GitHub를 처음 보더라도 괜찮습니다. 이 페이지에서 지금 필요
 
 - 사진 자동 입력이 잘 된다면 코드를 바꾸지 않고 실습을 계속하세요.
 - 자동 입력이 안 되면 사진 분석 표시가 사라진 뒤 **식당명**을 입력하고 **저장**을 누르세요. 메뉴와 카테고리는 직접 채워도 되고 비워 둬도 됩니다. 저장한 기록으로 다음 장의 실습을 이어가세요.
-- Google은 2026년 12월 1일부터 Gemini Developer API에서 `gemini-2.5-flash` 지원을 종료(deprecated)하고, 기존 모델 요청을 `gemini-3.5-flash-lite`로 자동 연결하고 있습니다. 자동 입력을 쓰려면 본인 앱의 Firebase 연결과 App Check 설정도 필요하며, 새 프로젝트에서 직접 설정할 때는 클로드 코드에게 현재 무료로 쓸 수 있는 Gemini 모델인지 확인해 달라고 하세요. 책과 비교하는 `book-v1.0.1` ZIP은 그대로 사용할 수 있습니다. [Google 모델 전환 안내](https://aistudio.google.com/docs/deprecations#gemini-2.5-flash-models)
+- Google은 2026년 12월 1일부터 Gemini Developer API에서 `gemini-2.5-flash` 지원을 종료(deprecated)하고, 기존 모델 요청을 `gemini-3.5-flash-lite`로 자동 연결하고 있습니다. 자동 입력을 쓰려면 본인 앱의 Firebase 연결과 App Check 설정도 필요하며, 새 프로젝트에서 직접 설정할 때는 클로드 코드에게 현재 무료로 쓸 수 있는 Gemini 모델인지 확인해 달라고 하세요. 현재 `main` 브랜치의 최신 참고 코드와 구현계획서는 `gemini-3.5-flash-lite`로 갱신되어 있으며, 책 1쇄와 비교하는 고정 `book-v1.0.1` ZIP은 출간 당시 구성을 그대로 유지합니다. [Google 모델 전환 안내](https://aistudio.google.com/docs/deprecations#gemini-2.5-flash-models)
 
 ## 지금 어떤 단계인가요?
 

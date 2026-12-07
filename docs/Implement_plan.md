@@ -419,7 +419,7 @@ lib/
     - Android 공통 코드에서는 Debug Provider와 Play Integrity도 함께 분기
   - Firebase 초기화가 실패해도 앱을 종료하지 않고 로컬 저장 기능은 계속 실행. AI 분석만 사용할 수 없는 상태로 처리
 - `lib/services/vision_ai_service.dart` 생성:
-  - `firebase_ai` SDK로 Gemini Vision 모델 인스턴스 생성: `FirebaseAI.googleAI().generativeModel(model: 'gemini-2.5-flash')`
+  - `firebase_ai` SDK로 Gemini Vision 모델 인스턴스 생성: `FirebaseAI.googleAI().generativeModel(model: 'gemini-3.5-flash-lite')`
   - `analyzeImage(String imagePath)`:
     - 이미지 파일을 바이트로 읽어 `Content.multi([TextPart(prompt), InlineDataPart('image/jpeg', bytes)])` 형태로 호출
     - 프롬프트: "제공된 음식 사진을 분석하여 메뉴명과 카테고리(한식, 중식, 일식, 양식, 카페/디저트 등)를 파악해라. 응답은 반드시 `{"menu": "메뉴이름", "category": "카테고리명"}` 형태의 순수 JSON 포맷으로만 반환하라."

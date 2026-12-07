@@ -535,7 +535,7 @@ firebase apps:android:sha:create <ANDROID_APP_ID> <SHA-256> --project=my-food-ar
   - `await FirebaseAppCheck.instance.activate(providerAndroid: kDebugMode ? const AndroidDebugProvider() : const AndroidPlayIntegrityProvider(), providerApple: kDebugMode ? const AppleDebugProvider() : const AppleAppAttestWithDeviceCheckFallbackProvider())`
   - Firebase 초기화 실패 시 앱을 종료하지 않고 로컬 기록 기능은 유지. AI 분석만 비활성화
 - `lib/services/vision_ai_service.dart` 생성:
-  - `firebase_ai` SDK로 Gemini Vision: `FirebaseAI.googleAI().generativeModel(model: 'gemini-2.5-flash', generationConfig: GenerationConfig(responseMimeType: 'application/json', temperature: 0.2))`
+  - `firebase_ai` SDK로 Gemini Vision: `FirebaseAI.googleAI().generativeModel(model: 'gemini-3.5-flash-lite', generationConfig: GenerationConfig(responseMimeType: 'application/json', temperature: 0.2))`
   - `analyzeImage(String imagePath)`:
     - 이미지 파일을 바이트로 읽어 `Content.multi([TextPart(prompt), InlineDataPart(mimeType, bytes)])` 호출
     - 프롬프트: "제공된 음식 사진을 분석하여 메뉴명과 카테고리(한식, 중식, 일식, 양식, 카페/디저트 등)를 파악해라. 응답은 반드시 `{"menu": "메뉴이름", "category": "카테고리명"}` 형태의 순수 JSON 포맷으로만 반환하라."
