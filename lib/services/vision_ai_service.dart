@@ -5,7 +5,7 @@ import 'package:firebase_ai/firebase_ai.dart';
 import '../models/ai_result.dart';
 
 class VisionAIService {
-  static const _modelId = 'gemini-2.5-flash';
+  static const _modelId = 'gemini-3.5-flash-lite';
   static const _timeout = Duration(seconds: 15);
   static const _prompt =
       '제공된 음식 사진을 분석하여 메뉴명과 카테고리(한식, 중식, 일식, 양식, 카페/디저트 등)를 파악해라. '

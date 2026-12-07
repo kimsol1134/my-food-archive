@@ -351,7 +351,7 @@ photos are stored locally in Hive and the app's private storage.
 It does not require sign-in.
 
 AI usage:
-The app uses Google Gemini (gemini-2.5-flash) via Firebase AI
+The app uses Google Gemini (gemini-3.5-flash-lite) via Firebase AI
 Logic to analyze a user-selected photo and suggest the menu
 name and food category (Korean, Chinese, Japanese, Western,
 Cafe/Dessert, etc.). Analysis starts automatically after the
