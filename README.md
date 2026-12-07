@@ -85,6 +85,8 @@ flutter test
 flutter run
 ```
 
+> **최신 Flutter(3.47 이상) 참고**: `flutter analyze`에서 `package:flutter/material.dart`·`cupertino.dart` 관련 `info`(deprecated) 안내가 14건 표시될 수 있습니다. 실행을 막는 오류가 아니므로 `flutter run`과 `flutter test`는 그대로 진행할 수 있습니다.
+
 Google Play에 올릴 Android App Bundle을 확인할 때는 다음 명령을 사용합니다.
 
 ```bash

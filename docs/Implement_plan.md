@@ -27,7 +27,7 @@
 ## 프로젝트 개요
 
 백엔드 없이 기기 로컬에 모든 데이터를 저장하는 개인용 맛집 아카이브 iOS 앱.
-사진 업로드 시 EXIF에서 날짜/위치를 자동 추출하고, Firebase AI Logic을 통해 Gemini Vision API로 메뉴/카테고리를 자동 태깅하며, 사용자는 식당명만 입력하면 된다. API 키는 Firebase가 자체 보관하여 앱에 노출되지 않는다.
+사진 업로드 시 EXIF에서 날짜/위치를 자동 추출하고, Firebase AI Logic을 통해 Gemini Vision API로 메뉴/카테고리를 자동 태깅하며, 사용자는 식당명만 입력하면 된다. Firebase AI Logic의 Google 관리 인증을 사용하므로 Gemini API 키를 앱 코드에 직접 넣지 않는다.
 
 ## PRD 핵심 기능 5가지 (구현 범위)
 
@@ -111,7 +111,7 @@ lib/
   - `image_picker` (갤러리 사진 선택)
   - `exif` (EXIF 메타데이터 추출)
   - `geocoding` (역지오코딩)
-  - `firebase_core`, `firebase_ai`, `firebase_app_check` (Firebase AI Logic을 통한 Gemini Vision; 키는 Firebase 서버 보관)
+  - `firebase_core`, `firebase_ai`, `firebase_app_check` (Firebase AI Logic을 통한 Gemini Vision; 앱에 Gemini API 키 미포함)
   - `uuid` (고유 ID 생성)
   - `path_provider` (로컬 파일 경로)
   - `url_launcher` (온라인 개인정보처리방침과 지원 문의 열기)
@@ -401,7 +401,7 @@ lib/
 
 ## Task 11: Gemini Vision AI 서비스 연동 (Firebase AI Logic)
 
-**목표:** Firebase AI Logic을 통해 Gemini Vision 모델을 호출하여 음식 사진에서 메뉴명과 카테고리를 자동 추출하고, 폼에 결과를 채운다. **API 키는 Firebase가 보관하므로 앱 코드/번들에 노출되지 않는다.**
+**목표:** Firebase AI Logic을 통해 Gemini Vision 모델을 호출하여 음식 사진에서 메뉴명과 카테고리를 자동 추출하고, 폼에 결과를 채운다. **Firebase AI Logic의 Google 관리 인증을 사용하므로 앱 코드나 번들에 Gemini API 키를 직접 넣지 않는다.**
 
 **전제 조건 (10.1 절에서 완료):**
 - Firebase 프로젝트 생성 + iOS 앱 등록
